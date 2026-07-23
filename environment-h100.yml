@@ -1,0 +1,29 @@
+# Target: NVIDIA H100 (Hopper, sm_90, 80GB VRAM)
+# Create:  conda env create -f environment-h100.yml
+# Update:  conda env update -f environment-h100.yml --prune
+#
+# Uses a newer CUDA wheel (cu124) than the Ampere envs — better Hopper kernel
+# support (TF32/FP8 paths, faster attention) than cu121.
+name: t2i-lora-h100
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch>=2.4
+      - torchvision
+      - diffusers>=0.31.0
+      - transformers>=4.44
+      - accelerate>=0.34
+      - peft>=0.13          # required by pipe.set_adapters() in base.py
+      - safetensors
+      - sentencepiece       # Qwen text encoder tokenizer
+      - protobuf
+      - einops
+      - pillow
+      - wandb
+      # Optional, Hopper-optimized attention kernels (compiles from source,
+      # needs a matching CUDA toolkit + several minutes to build):
+      # - flash-attn>=2.6 --no-build-isolation

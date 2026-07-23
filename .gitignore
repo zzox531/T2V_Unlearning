@@ -1,0 +1,13 @@
+.env
+
+__pycache__/
+*.pyc
+
+# SLURM job logs
+logs/*
+
+# WandB logs
+wandb/*
+
+# generated images
+images/*

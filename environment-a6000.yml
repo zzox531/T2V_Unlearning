@@ -1,0 +1,23 @@
+# Target: NVIDIA RTX A6000 (Ampere, sm_86, 48GB VRAM)
+# Create:  conda env create -f environment-a6000.yml
+# Update:  conda env update -f environment-a6000.yml --prune
+name: t2i-lora-a6000
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch>=2.4
+      - torchvision
+      - diffusers>=0.31.0
+      - transformers>=4.44
+      - accelerate>=0.34
+      - peft>=0.13          # required by pipe.set_adapters() in base.py
+      - safetensors
+      - sentencepiece       # Qwen text encoder tokenizer
+      - protobuf
+      - einops
+      - pillow
+      - wandb
